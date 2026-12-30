@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutlu Yıllar Kağan! — Boyozköy 2027 Resmi Takdir Sitesi</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-glow-1: rgba(245, 158, 11, 0.16);
+      --bg-glow-2: rgba(56, 189, 248, 0.14);
+      --card: rgba(17, 24, 39, 0.84);
+      --card-solid: #111827;
+      --surface: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.22);
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f59e0b;
+      --primary-fg: #111827;
+      --secondary: rgba(245, 158, 11, 0.14);
+      --secondary-fg: #fcd34d;
+      --bar-2: #38bdf8;
+      --bar-3: #34d399;
+      --bar-4: #fb7185;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #fffbeb;
+      --bg-glow-1: rgba(245, 158, 11, 0.16);
+      --bg-glow-2: rgba(14, 165, 233, 0.10);
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --surface: rgba(248, 250, 252, 0.92);
+      --border: rgba(15, 23, 42, 0.12);
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #d97706;
+      --primary-fg: #ffffff;
+      --secondary: rgba(217, 119, 6, 0.12);
+      --secondary-fg: #92400e;
+      --bar-2: #0284c7;
+      --bar-3: #059669;
+      --bar-4: #e11d48;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 45%),
+        radial-gradient(circle at 85% 25%, var(--bg-glow-2), transparent 45%);
+      color: var(--fg);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #emoji-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .topbar {
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .controls label {
+      color: var(--muted);
+    }
+
+    select, button {
+      font-family: inherit;
+    }
+
+    .select-input {
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      background: var(--card-solid);
+      color: var(--fg);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .accent {
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(0.92rem, 2vw, 1.05rem);
+    }
+
+    .hero strong {
+      color: var(--fg);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Stats */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .section-head span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-emoji {
+      font-size: 1.6rem;
+    }
+
+    .stat-pct {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+
+    .stat-card h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .stat-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Prank Arena */
+    .prank-section {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .prank-header {
+      text-align: center;
+    }
+
+    .prank-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .prank-header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .prank-arena {
+      position: relative;
+      min-height: 190px;
+      border-radius: 18px;
+      border: 1.5px dashed var(--border);
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .prank-arena .btn-primary,
+    .prank-arena .btn-secondary {
+      padding: 12px 20px;
+      font-size: 0.9rem;
+    }
+
+    #runaway-btn {
+      transition: left 0.14s ease-out, top 0.14s ease-out;
+      z-index: 2;
+    }
+
+    #accept-btn {
+      z-index: 1;
+    }
+
+    .prank-feedback {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 24px;
+      color: var(--muted);
+    }
+
+    .award-box {
+      display: none;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      padding: 20px;
+      text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .award-box.visible {
+      display: block;
+    }
+
+    .award-box h3 {
+      margin: 8px 0 6px;
+      font-size: 1rem;
+    }
+
+    .award-box p {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    /* Two-column section */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .schedule-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    .schedule-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .time-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .task-panel {
+      justify-content: space-between;
+    }
+
+    .task-display {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px 16px;
+      text-align: center;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .task-emoji {
+      font-size: 2.2rem;
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .task-text {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .task-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .spin-btn {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    .footer-card {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .footer-card p {
+      margin: 0;
+    }
+
+    .footer-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 8px !important;
+    }
+
+    .footer-sub {
+      max-width: 600px;
+      margin: 0 auto !important;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 28px 18px;
+      }
+      .prank-section, .panel {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Arka Plan Emoji Yağmuru -->
+  <canvas id="emoji-canvas" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <!-- Üst Kontrol Çubuğu -->
+    <header class="glass-card topbar">
+      <div class="brand">
+        <span aria-hidden="true">🥐</span>
+        <span>Boyozköy Donuk Boyoz A.Ş. — Yılbaşı Özel</span>
+      </div>
+      <div class="controls">
+        <label for="rain-speed">Emoji Yağmuru:</label>
+        <select id="rain-speed" class="select-input">
+          <option value="1">Normal Mesai</option>
+          <option value="2.2" selected>Yılbaşı Çılgınlığı</option>
+          <option value="3.8">Acil Sevkiyat Modu</option>
+          <option value="0">Durdur</option>
+        </select>
+        <button id="theme-btn" type="button" class="btn-secondary" title="Tema Değiştir">☀️</button>
+        <button id="burst-btn" type="button" class="btn-primary">Konfeti Patlat 🎉</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="glass-card hero">
+      <div class="badge">
+        <span>✨</span>
+        <span>2026 YILININ HER İŞE KOŞAN MÜHENDİSİ</span>
+        <span>🏆</span>
+      </div>
+
+      <h1>Mutlu Yıllar <span class="accent">Kağan!</span> 🥂🎉</h1>
+
+      <p>
+        Diplomasında <strong>Gıda Mühendisi</strong>, Boyozköy'deki fiili görev tanımında ise
+        <strong>Temizlik, Sevkiyat, Tamir, Tadilat, Paketleme ve Donuk Boyoz Operasyonları Genel Direktörü</strong>.
+        2027'de sadece önlüğünü giyip kahveni içeceğin bir yıl diliyoruz... (şaka şaka, 3. bant yine ses yapıyor 🔧)
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">🧑‍🔬 Resmi: Gıda Mühendisi</span>
+        <span class="pill">🧹 Fiili: Hijyen Kaptanı</span>
+        <span class="pill">🔧 Acil: Usta &amp; Tadilatçı</span>
+        <span class="pill">📦 Ekstra: Paketleme &amp; Sevkiyat</span>
+      </div>
+    </section>
+
+    <!-- 2026 Görev Dağılımı -->
+    <section>
+      <div class="section-head">
+        <h2>📊 2026 Boyozköy Gerçek Mesai Dağılımı</h2>
+        <span>Onaylı İK Verisi (Kesin Bilgi)</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="glass-card stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">🧑‍🔬</span>
+            <span class="stat-pct">%4</span>
+          </div>
+          <h3>Gıda Mühendisliği</h3>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 4%; background: var(--primary);"></div>
+          </div>
+          <p>Sadece HACCP dosyası denetime çıkarken.</p>
+        </article>
+
+        <article class="glass-card stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">🧹</span>
+            <span class="stat-pct">%28</span>
+          </div>
+          <h3>Temizlik &amp; Paspas</h3>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 28%; background: var(--bar-2);"></div>
+          </div>
+          <p>Zemin o kadar parlak ki boyozlar kendini görüyor.</p>
+        </article>
+
+        <article class="glass-card stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">📦</span>
+            <span class="stat-pct">%34</span>
+          </div>
+          <h3>Paketleme &amp; Sevkiyat</h3>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 34%; background: var(--bar-3);"></div>
+          </div>
+          <p>-18°C depodan kamyona donuk boyoz olimpiyatları.</p>
+        </article>
+
+        <article class="glass-card stat-card">
+          <div class="stat-top">
+            <span class="stat-emoji">🔧</span>
+            <span class="stat-pct">%34</span>
+          </div>
+          <h3>Tamir &amp; Tadilat</h3>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 34%; background: var(--bar-4);"></div>
+          </div>
+          <p>Matkap, silikon, bant, İngiliz anahtarı tek elde.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- İnteraktif Şaka 1: Kaçan Buton -->
+    <section class="glass-card prank-section">
+      <div class="prank-header">
+        <h2>🎯 2027 Kariyer Tercihini Seç, Kağan!</h2>
+        <p>Yeni yılda Boyozköy'de hangi çalışma paketini seçiyorsun? Dürüstçe tıkla:</p>
+      </div>
+
+      <div id="prank-arena" class="prank-arena">
+        <button id="accept-btn" type="button" class="btn-primary">
+          Hepsini Ben Hallederim, Sorun Yok 💪🥐
+        </button>
+
+        <button id="runaway-btn" type="button" class="btn-secondary">
+          Sadece Gıda Mühendisliği + Zam 💸
+        </button>
+      </div>
+
+      <div id="prank-feedback" class="prank-feedback">
+        İpucu: Sağdaki butona basmayı dene bakalım... 👀
+      </div>
+
+      <div id="award-box" class="award-box">
+        <div style="font-size: 1.8rem;">🏆🥐🔧🧹📦</div>
+        <h3>TEBRİKLER! 2027 ALTIN BOYOZ &amp; İSVİÇRE ÇAKISI ÖDÜLÜ SENİN!</h3>
+        <p>
+          Kağan yine fedakârlığını konuşturdu! Bu yıl da donuk boyozlar güvende, depolar pırıl pırıl, vidalar sımsıkı.
+          Ödülün: Arkadaşlarından sınırsız çay + sıcak boyoz sözü! 🎉
+        </p>
+      </div>
+    </section>
+
+    <!-- Günlük Program + Görev Çarkı -->
+    <div class="two-col">
+      <section class="glass-card panel">
+        <h2>🕒 Kağan'ın Standart Bir Günü</h2>
+        <ul class="schedule-list">
+          <li>
+            <span class="time-chip">08:30</span>
+            <span>Laboratuvar önlüğünü giyer, donuk boyoz kalitesini kontrol eder. 🧑‍🔬🥐</span>
+          </li>
+          <li>
+            <span class="time-chip">09:15</span>
+            <span>"Kağan şu koridora bi paspas atıverelim" çağrısına ışınlanır. 🧹✨</span>
+          </li>
+          <li>
+            <span class="time-chip">11:00</span>
+            <span>Paketleme makinesi tekler; Kağan İngiliz anahtarıyla şov yapar. 🔧🛠️</span>
+          </li>
+          <li>
+            <span class="time-chip">14:00</span>
+            <span>Sevkiyat aracı gelir, kolilerle kol kası antrenmanı başlar. 📦🚚</span>
+          </li>
+          <li>
+            <span class="time-chip">17:45</span>
+            <span>"Çıkmadan şu gevşeyen rafa iki vida atar mısın?" final bossu. 🪛😅</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="glass-card panel task-panel">
+        <div>
+          <h2>🎲 Kağan'a Acil Yeni Yıl Görevi Ata</h2>
+          <p style="margin: 8px 0 0; font-size: 0.86rem; color: var(--muted);">
+            Yılbaşı gecesi bile rahat yok! Çarkı çevir, Boyozköy'den sıradaki acil çağrıyı gör:
+          </p>
+        </div>
+
+        <div class="task-display">
+          <span id="task-emoji" class="task-emoji">🥐</span>
+          <p id="task-text" class="task-text">Görev üretmek için aşağıdaki butona bas!</p>
+          <span id="task-tag" class="task-tag">Departman: Her Yer</span>
+        </div>
+
+        <button id="spin-task-btn" type="button" class="btn-primary spin-btn">
+          Yeni Görev Çek 🎰
+        </button>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass-card footer-card">
+      <p class="footer-title">Şaka bir yana, emeğine sağlık Kağan! 🙌✨</p>
+      <p class="footer-sub">
+        Yeni yılda işlerin rast gitsin, tatilin bol, enerjin yüksek, boyozların çıtır, maaşın dolgun olsun.
+        Mutlu, sağlıklı ve kahkaha dolu bir <strong style="color: var(--fg);">2027</strong> dileriz! 🥂🎆
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // === TEMA DEĞİŞTİRİCİ ===
+    const themeBtn = document.getElementById('theme-btn');
+    let isLight = false;
+    themeBtn.addEventListener('click', () => {
+      isLight = !isLight;
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      themeBtn.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    // === 1. ARKA PLAN EMOJİ YAĞMURU ===
+    const canvas = document.getElementById('emoji-canvas');
+    const ctx = canvas.getContext('2d');
+    const rainSelect = document.getElementById('rain-speed');
+
+    const RAIN_EMOJIS = ['🥐', '❄️', '🧹', '🔧', '📦', '🚚', '🧑‍🔬', '🛠️', '🧽', '🎉', '🥂', '✨', '💪', '🔥'];
+    let speedMultiplier = parseFloat(rainSelect.value);
+    let particles = [];
+    let confetti = [];
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createParticle(randomY = false) {
+      return {
+        emoji: RAIN_EMOJIS[Math.floor(Math.random() * RAIN_EMOJIS.length)],
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -40 - Math.random() * 120,
+        size: 20 + Math.random() * 18,
+        vy: 0.7 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.6,
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 0.03,
+        opacity: 0.24 + Math.random() * 0.28
+      };
+    }
+
+    function initParticles() {
+      const count = Math.min(Math.max(Math.floor(width / 26), 24), 56);
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle(true));
+      }
+    }
+
+    function spawnBurst(originX, originY) {
+      const burstEmojis = ['🎉', '🥐', '🥂', '✨', '🏆', '🔧', '🧹', '📦', '❄️', '💪'];
+      for (let i = 0; i < 38; i++) {
+        const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+        const speed = 3 + Math.random() * 7;
+        confetti.push({
+          emoji: burstEmojis[Math.floor(Math.random() * burstEmojis.length)],
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          gravity: 0.16,
+          size: 18 + Math.random() * 16,
+          life: 1,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.15
+        });
+      }
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (speedMultiplier > 0) {
+          p.y += p.vy * speedMultiplier;
+          p.x += p.vx * speedMultiplier;
+          p.angle += p.vAngle * speedMultiplier;
+          if (p.y > height + 50) particles[i] = createParticle(false);
+          if (p.x < -40) p.x = width + 40;
+          if (p.x > width + 40) p.x = -40;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.font = `${p.size}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+        ctx.fillText(p.emoji, 0, 0);
+        ctx.restore();
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += c.gravity;
+        c.angle += c.vAngle;
+        c.life -= 0.013;
+        if (c.life <= 0) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(c.life, 0);
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+        ctx.font = `${c.size}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+        ctx.fillText(c.emoji, 0, 0);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    rainSelect.addEventListener('change', (e) => {
+      speedMultiplier = parseFloat(e.target.value);
+    });
+
+    document.getElementById('burst-btn').addEventListener('click', () => {
+      spawnBurst(width / 2, height * 0.35);
+    });
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    resizeCanvas();
+    initParticles();
+    requestAnimationFrame(drawFrame);
+
+    // === 2. KAÇAN BUTON ===
+    const arena = document.getElementById('prank-arena');
+    const runawayBtn = document.getElementById('runaway-btn');
+    const acceptBtn = document.getElementById('accept-btn');
+    const feedback = document.getElementById('prank-feedback');
+    const awardBox = document.getElementById('award-box');
+
+    const EXCUSES = [
+      'Hata 404: Önce 3. sevkiyat kamyonu yüklenecek! 🚚',
+      'Kağan dur! Soğuk hava deposunun kapısı gıcırdıyor 🔧',
+      'Paspas kurumadan zam butonuna basılamaz 🧹',
+      'Donuk boyozlar eriyor, acil paketlemeye koş! ❄️📦',
+      'Patron şu an toplantıda, sen şu rafı bi vidala 🪛',
+      'Gıda mühendisliği kotan bu haftalık doldu 😅'
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton(e) {
+      if (e) e.preventDefault();
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = runawayBtn.getBoundingClientRect();
+      const maxX = Math.max(arenaRect.width - btnRect.width - 16, 10);
+      const maxY = Math.max(arenaRect.height - btnRect.height - 16, 10);
+
+      const nextX = 8 + Math.random() * maxX;
+      const nextY = 8 + Math.random() * maxY;
+
+      runawayBtn.style.position = 'absolute';
+      runawayBtn.style.left = `${nextX}px`;
+      runawayBtn.style.top = `${nextY}px`;
+
+      feedback.textContent = EXCUSES[dodgeCount % EXCUSES.length];
+      dodgeCount++;
+    }
+
+    runawayBtn.addEventListener('mouseenter', dodgeButton);
+    runawayBtn.addEventListener('touchstart', dodgeButton, { passive: false });
+    runawayBtn.addEventListener('click', dodgeButton);
+
+    acceptBtn.addEventListener('click', () => {
+      awardBox.classList.add('visible');
+      feedback.textContent = 'Doğru karar! Boyozköy sensiz ayakta kalamaz Kağan! 🥐🔥';
+      spawnBurst(width / 2, height * 0.45);
+      setTimeout(() => spawnBurst(width * 0.3, height * 0.4), 220);
+      setTimeout(() => spawnBurst(width * 0.7, height * 0.4), 440);
+    });
+
+    // === 3. ACİL GÖREV ATAYICI ===
+    const TASKS = [
+      { emoji: '🔧', text: 'Buzhane kapısının contası gevşemiş; silikon tabancasını kap gel!', tag: 'Departman: Acil Tamir & Tadilat' },
+      { emoji: '📦', text: '450 koli donuk boyoz hazır! Sevkiyat kamyonuna omuz atma vakti.', tag: 'Departman: Lojistik & Ağırlık Antrenmanı' },
+      { emoji: '🧹', text: 'Üretim koridoruna yılbaşı parlaklığı ver: paspas operasyonu başlasın!', tag: 'Departman: Hijyen & Parlatma' },
+      { emoji: '🧑‍🔬', text: 'Mucize! Yeni yıl özel susamlı boyozun pH ve kalite onayını ver.', tag: 'Departman: Nihayet Gıda Mühendisliği!' },
+      { emoji: '🛠️', text: 'Koli bandı makinesi yine isyan etti, iki tornavida darbesi lazım.', tag: 'Departman: Makine Bakım' },
+      { emoji: '❄️', text: '-18°C depoda palet sayımı yapılacak, montunu giy Kağan!', tag: 'Departman: Kutup Ekspedisyonu' },
+      { emoji: '🥂', text: 'Mola izni çıktı! Sıcak bir boyoz + çay al, yılbaşını kutla!', tag: 'Departman: Hak Edilmiş Dinlenme' }
+    ];
+
+    const spinBtn = document.getElementById('spin-task-btn');
+    const taskEmoji = document.getElementById('task-emoji');
+    const taskText = document.getElementById('task-text');
+    const taskTag = document.getElementById('task-tag');
+    let lastIndex = -1;
+
+    spinBtn.addEventListener('click', () => {
+      spinBtn.disabled = true;
+      let ticks = 0;
+      const interval = setInterval(() => {
+        const temp = TASKS[Math.floor(Math.random() * TASKS.length)];
+        taskEmoji.textContent = temp.emoji;
+        taskText.textContent = temp.text;
+        taskTag.textContent = temp.tag;
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(interval);
+          let finalIdx;
+          do {
+            finalIdx = Math.floor(Math.random() * TASKS.length);
+          } while (finalIdx === lastIndex);
+          lastIndex = finalIdx;
+          const chosen = TASKS[finalIdx];
+          taskEmoji.textContent = chosen.emoji;
+          taskText.textContent = chosen.text;
+          taskTag.textContent = chosen.tag;
+          spinBtn.disabled = false;
+          spawnBurst(width * 0.65, height * 0.6);
+        }
+      }, 65);
+    });
+  </script>
+</body>
+</html>
